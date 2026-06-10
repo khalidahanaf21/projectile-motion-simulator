@@ -1,0 +1,34 @@
+import math
+
+def projectile(velocity, angle_deg):
+    g = 9.81
+    angle_rad = math.radians(angle_deg)
+    
+    time = (2 * velocity * math.sin(angle_rad)) / g
+    height = (velocity * math.sin(angle_rad))**2 / (2 * g)
+    distance = (velocity**2 * math.sin(2 * angle_rad)) / g
+    
+    print(f"\nTime of flight: {time:.2f} seconds")
+    print(f"Max height:     {height:.2f} meters")
+    print(f"Range:          {distance:.2f} meters")
+
+def trajectory_table(velocity, angle_deg):
+    g = 9.81
+    angle_rad = math.radians(angle_deg)
+    
+    print("\nTime(s) | Height(m) | Distance(m)")
+    print("-" * 35)
+    
+    t = 0
+    while t <= (2 * velocity * math.sin(angle_rad)) / g:
+        x = velocity * math.cos(angle_rad) * t
+        y = velocity * math.sin(angle_rad) * t - 0.5 * g * t**2
+        print(f"{t:.1f}     | {y:.2f}      | {x:.2f}")
+        t += 1
+
+print("=== Projectile Motion Simulator ===")
+v = float(input("Enter initial velocity (m/s): "))
+a = float(input("Enter launch angle (degrees): "))
+
+projectile(v, a)
+trajectory_table(v, a)
