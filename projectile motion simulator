@@ -1,4 +1,5 @@
 import math
+import matplotlib.pyplot as plt 
 
 def projectile(velocity, angle_deg):
     g = 9.81
@@ -32,3 +33,34 @@ a = float(input("Enter launch angle (degrees): "))
 
 projectile(v, a)
 trajectory_table(v, a)
+
+import matplotlib.pyplot as plt
+
+def plot_trajectory(velocity, angle_deg):
+    g = 9.81
+    angle_rad = math.radians(angle_deg)
+    
+    x_list = []
+    y_list = []
+    
+    t = 0
+    dt = 0.1
+    while True:
+        x = velocity * math.cos(angle_rad) * t
+        y = velocity * math.sin(angle_rad) * t - 0.5 * g * t**2
+        if y < 0:
+            break
+        x_list.append(x)
+        y_list.append(y)
+        t += dt
+    
+    plt.figure(figsize=(10, 5))
+    plt.plot(x_list, y_list, color='royalblue', linewidth=2)
+    plt.title(f"Projectile Trajectory — v={velocity} m/s, angle={angle_deg}°")
+    plt.xlabel("Distance (m)")
+    plt.ylabel("Height (m)")
+    plt.grid(True)
+    plt.tight_layout()
+    plt.show()
+
+plot_trajectory(v, a)
